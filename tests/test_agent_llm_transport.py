@@ -51,10 +51,10 @@ def test_provider_default_is_local_ollama(monkeypatch):
 
 def test_provider_env_overrides(monkeypatch):
     _clean_env(monkeypatch)
-    monkeypatch.setenv("SWORDHOLDER_OLLAMA", "http://10.0.0.9:11434")
+    monkeypatch.setenv("SWORDHOLDER_OLLAMA", "http://<OLLAMA_HOST>:11434")
     monkeypatch.setenv("SWORDHOLDER_MODEL", "qwen3:32b")
     cfg = al.provider_config()
-    assert cfg["base"] == "http://10.0.0.9:11434"
+    assert cfg["base"] == "http://<OLLAMA_HOST>:11434"
     assert cfg["model"] == "qwen3:32b"
 
 
@@ -279,7 +279,7 @@ def test_asset_profile_falls_back_to_bare_name_match(empty_lab):
     (empty_lab / "assets.json").write_text(json.dumps({"assets": [
         {"asset": "build-runner-07", "owner": "ci"},
     ]}), encoding="utf-8")
-    assert al._match_asset("build-runner-07 (10.2.0.7)")["matched"] is True
+    assert al._match_asset("build-runner-07 (<SCAN_TARGET>)")["matched"] is True
     assert al._match_asset("nb-999")["matched"] is False
 
 
